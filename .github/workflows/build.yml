@@ -23,8 +23,13 @@ jobs:
           gradle-version: '9.2.1'
       - name: Build mod
         run: gradle build --no-daemon
-      - name: Upload mod jar
+      - name: Verify installable jar
+        run: |
+          test -f build/libs/aura-${{ github.event.repository.name == 'aura' && '1.0.1' || '1.0.1' }}.jar
+          jar tf build/libs/aura-1.0.1.jar | grep -q '^dev/yzdmr222l/aura/AuraClient.class$'
+          unzip -p build/libs/aura-1.0.1.jar fabric.mod.json | grep -q '"version": "1.0.1"'
+      - name: Upload installable mod jar
         uses: actions/upload-artifact@v4
         with:
           name: aura-fabric-1.21.11
-          path: build/libs/*.jar
+          path: build/libs/aura-1.0.1.jar
