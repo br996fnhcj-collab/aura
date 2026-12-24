@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "aura",
+  "version": "${version}",
+  "name": "Aura",
+  "description": "A configurable personal aura with a lightweight particle effect and in-game controls.",
+  "authors": ["yzdmr222l"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.yzdmr222l.aura.AuraClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
