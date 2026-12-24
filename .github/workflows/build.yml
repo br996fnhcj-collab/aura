@@ -25,7 +25,7 @@ jobs:
         run: gradle build --no-daemon
       - name: Verify installable jar
         run: |
-          test -f build/libs/aura-${{ github.event.repository.name == 'aura' && '1.0.1' || '1.0.1' }}.jar
+          test -f build/libs/aura-1.0.1.jar
           jar tf build/libs/aura-1.0.1.jar | grep -q '^dev/yzdmr222l/aura/AuraClient.class$'
           unzip -p build/libs/aura-1.0.1.jar fabric.mod.json | grep -q '"version": "1.0.1"'
       - name: Upload installable mod jar
